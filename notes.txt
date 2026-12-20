@@ -1,0 +1,90 @@
+npm create vite@latest---- to create a new proj
+next do--- npm install
+
+package.json me sab dikhjayega version, aur npm run dev krna h and all
+
+cd .. --- to get out of a folder
+
+basically react is a library not a FRAMEWORK.
+FRAMEWORKS ARE STRICT- HAVE RULES. 
+isliye vite me main.jsx hai aur normal react(using npm create-react-app) se banane me index.js... agar framework hota hai randomly name change nhi hopata.
+
+
+vite is a builder for react.
+
+lect3------
+
+if u make a new component in vite it SHOULD BE .jsx !!
+also capital 1st letter of function ex: Chai
+
+===============================
+  return ( //can only return one element so we can wrap it in a div or fragment
+  <>  
+    <h1>hello world</h1>
+    <p>this is my first react app</p>
+   <Chai/>
+  </>
+  )===============================
+
+
+  lect4:-
+  so <Chai/> aise execute horha h even tho chai is a funct cause react uses bundlers that converts it.
+  even tho render ke e=andar chai() likhte toh bhi chaljata.
+
+  ====================
+  lect5:
+
+  hooks: used for ui updation. helped in fixing facebook ka ui disfunctioning.
+----------------------------
+  function App() {
+
+  let counter=15
+
+  const addValue=()=>{
+    counter+=1
+    console.log(counter)
+  }
+
+  return (
+    <>
+    
+     <h1>My App</h1>
+     <h2>counter value: {counter}</h2> //{counter} injects the value of counter variable into the JSX
+     <button onClick={addValue}>add value</button> //didnt pass the function as addValue() because that would call the function immediately and not on click so reference the function without () so that it is called only when the button is clicked
+     <br/>
+     <button>subtract value</button>
+    </>
+  )
+}
+-----------------------
+
+abhi upar wale code me when u inspect then counter inc horha h but agar ui dekhenghe toh no chnage.
+due to this disfunction we use HOOKS!!!
+
+HOOKS COME FROM "import { useState } from 'react'"
+
+
+-----------------------------
+react fibre, virtual dom and reconciliation
+
+1.The createRoot create's its own DOM and then compare it with the web browser's DOM and only update those components which are actually updated.
+2.But the browser removes the whole DOM and then recrates the whole DOM with the updated values this is called reload.
+3. However virtual DOM tracks whole DOM like a tree like structure and updates only those values which were only changed.
+4. But some values depends on network call so if we update a value it might get update immediately via a network call.
+5. So we will have to update it again. To avoid this overhead we can drop the updation calls for the immediate value update.
+6. The current algo used by the React is called the React Fibre algo.
+7. The algo react uses to differentiate the web browser's tree and React's tree formed through create root is called reconciliation.
+8. Reconciliation is the algo behind what popularly known as the Virtual-DOM.
+9.In UI it is not necessary for every update to be applied immediately.
+
+-----------------------
+
+react works w the mindset that dont seprate things on absis of the tech
+do it on the basis of what work its doing
+thatshwy COMPONENTS ME DIVIDE.
+Card ko sep comp banadiye to resue it!!
+
+BUT 
+same card baar baar use krne with new info in it we use PROPS
+
+function Card2({username,btntext="default val"}) here {props} haiii
